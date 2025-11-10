@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Streamliner</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <h1>Smart Task Streamliner</h1>
+    <p><strong>Note: </strong>Please be patient while you wait for the output to generate.</p>
+    <form method="post">
+        <input type="text" name="task" placeholder="Describe your task...">
+        <select name="os" required>
+            <option value="Windows">Windows</option>
+            <option value="MacOS">MacOS</option>
+            <option value="Linux">Linux</option>
+        </select>
+        <button type="submit">Automate</button>
+    </form>
+    {% if script_output %}
+        <h2>Generated Script:</h2>
+        <pre>{{ script_output }}</pre>
+
+        {% if explanation %}
+            <h3>Explanation:</h3>
+            <p>{{ explanation }}</p>
+        {% endif %}
+
+        <p><strong>Note:</strong> Review this code carefully before running locally.</p>
+    {% endif %}
+</body>
+</html>
